@@ -1,0 +1,314 @@
+[
+    {
+        "id": "tab1",
+        "type": "tab",
+        "label": "TH4 aet2022",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "mqin1",
+        "type": "mqtt in",
+        "z": "tab1",
+        "name": "telemetry",
+        "topic": "aet2022/25119040/telemetry",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "broker1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 120,
+        "wires": [
+            [
+                "fn1"
+            ]
+        ]
+    },
+    {
+        "id": "fn1",
+        "type": "function",
+        "z": "tab1",
+        "name": "tach truong",
+        "func": "var p = msg.payload;\nreturn [\n  {payload: p.temp},\n  {payload: p.hum},\n  {payload: p.uptime}\n];",
+        "outputs": 3,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 120,
+        "wires": [
+            [
+                "gt1",
+                "ch1"
+            ],
+            [
+                "gh1"
+            ],
+            [
+                "gu1"
+            ]
+        ]
+    },
+    {
+        "id": "gt1",
+        "type": "ui_gauge",
+        "z": "tab1",
+        "name": "Nhiet do",
+        "group": "uigrp1",
+        "order": 1,
+        "width": 3,
+        "height": 3,
+        "gtype": "gage",
+        "title": "Nhiet do",
+        "label": "°C",
+        "format": "{{value | number:1}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "40",
+        "className": "",
+        "x": 520,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "gh1",
+        "type": "ui_gauge",
+        "z": "tab1",
+        "name": "Do am",
+        "group": "uigrp1",
+        "order": 2,
+        "width": 3,
+        "height": 3,
+        "gtype": "gage",
+        "title": "Do am",
+        "label": "%",
+        "format": "{{value | number:1}}",
+        "min": 0,
+        "max": 100,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "className": "",
+        "x": 520,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "gu1",
+        "type": "ui_gauge",
+        "z": "tab1",
+        "name": "Uptime (tuy bien)",
+        "group": "uigrp1",
+        "order": 3,
+        "width": 3,
+        "height": 3,
+        "gtype": "gage",
+        "title": "Uptime",
+        "label": "s",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 3600,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "className": "",
+        "x": 540,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "ch1",
+        "type": "ui_chart",
+        "z": "tab1",
+        "name": "Chart nhiet do",
+        "group": "uigrp1",
+        "order": 4,
+        "width": 6,
+        "height": 4,
+        "label": "Nhiet do theo thoi gian",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "Cho du lieu...",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 540,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "btnon",
+        "type": "ui_button",
+        "z": "tab1",
+        "name": "BAT LED",
+        "group": "uigrp2",
+        "order": 1,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "BAT LED",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "green",
+        "className": "",
+        "icon": "",
+        "payload": "1",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 340,
+        "wires": [
+            [
+                "mqout1"
+            ]
+        ]
+    },
+    {
+        "id": "btnoff",
+        "type": "ui_button",
+        "z": "tab1",
+        "name": "TAT LED",
+        "group": "uigrp2",
+        "order": 2,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "TAT LED",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "red",
+        "className": "",
+        "icon": "",
+        "payload": "0",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 400,
+        "wires": [
+            [
+                "mqout1"
+            ]
+        ]
+    },
+    {
+        "id": "mqout1",
+        "type": "mqtt out",
+        "z": "tab1",
+        "name": "cmd/led",
+        "topic": "aet2022/25119040/cmd/led",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker1",
+        "x": 340,
+        "y": 370,
+        "wires": []
+    },
+    {
+        "id": "broker1",
+        "type": "mqtt-broker",
+        "name": "HiveMQ",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": ""
+    },
+    {
+        "id": "uigrp1",
+        "type": "ui_group",
+        "name": "Telemetry 25119040",
+        "tab": "uitab1",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "uigrp2",
+        "type": "ui_group",
+        "name": "Dieu khien LED",
+        "tab": "uitab1",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "uitab1",
+        "type": "ui_tab",
+        "name": "TH4 Dashboard",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "a95408476358f774",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
